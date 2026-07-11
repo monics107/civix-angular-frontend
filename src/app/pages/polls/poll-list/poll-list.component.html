@@ -1,0 +1,35 @@
+<div class="page-container">
+    <div class="page-header"><h1>Public Polls</h1><p>Participate in community polls and view results</p></div>
+    <div class="action-bar">
+      <span>{{ polls.length }} active polls</span>
+      <button mat-raised-button color="primary" routerLink="/polls/create"><mat-icon>add</mat-icon> Create Poll</button>
+    </div>
+    <div class="card-grid">
+      @if (polls.length === 0) {
+        <div class="empty-state" style="grid-column:1/-1"><mat-icon>poll</mat-icon><p>No polls yet.</p></div>
+      } @else {
+        @for (poll of polls; track poll.id) {
+          <mat-card class="poll-card">
+            <mat-card-header>
+              <mat-card-title>{{ poll.title }}</mat-card-title>
+              <mat-card-subtitle>{{ poll.description }}</mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="poll-meta">
+                <span class="badge {{ poll.status.toLowerCase() }}">{{ poll.status }}</span>
+                <span><mat-icon>people</mat-icon>{{ poll.totalVotes }} votes</span>
+                <span><mat-icon>schedule</mat-icon>Ends {{ poll.endDate | date:'shortDate' }}</span>
+              </div>
+            </mat-card-content>
+            <mat-card-actions>
+              @if (poll.status === 'OPEN' && !poll.userVoted) {
+                <button mat-raised-button color="primary" [routerLink]="['/polls', poll.id, 'vote']">Vote Now</button>
+              }
+              <button mat-stroked-button [routerLink]="['/polls', poll.id, 'results']">View Results</button>
+            </mat-card-actions>
+          </mat-card>
+        }
+      }
+    </div>
+    </div>
+    

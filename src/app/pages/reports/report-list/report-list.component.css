@@ -1,0 +1,14 @@
+.report-row { padding: 16px 20px; border-bottom: 1px solid #f0f0f0; }
+    .report-row:last-child { border-bottom: none; }
+    .report-badges { display: flex; gap: 8px; margin-bottom: 6px; }
+    .priority-badge { padding: 2px 10px; border-radius: 12px; font-size: 12px; font-weight: 500; }
+    .priority-badge.high { background: #fce4ec; color: #c62828; }
+    .priority-badge.medium { background: #fff3e0; color: #e65100; }
+    .priority-badge.low { background: #e8f5e9; color: #2e7d32; }
+    .report-row h3 { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+    .report-row p { font-size: 13px; color: #888; margin-bottom: 8px; }
+    .meta { display: flex; gap: 14px; font-size: 12px; color: #666; }
+    .meta span { display: flex; align-items: center; gap: 3px; }
+    .meta mat-icon { font-size: 13px; width: 13px; height: 13px; }
+    .status-select { width: 160px; }
+    

@@ -1,0 +1,54 @@
+<div class="page-container">
+    <div class="page-header">
+      <h1>Petitions</h1>
+      <p>Browse and support petitions in your community</p>
+    </div>
+    <div class="action-bar">
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>Category</mat-label>
+        <mat-select [(ngModel)]="selectedCategory" (ngModelChange)="load()">
+          <mat-option value="">All Categories</mat-option>
+          @for (cat of categories.slice(1); track cat) { <mat-option [value]="cat">{{ cat }}</mat-option> }
+        </mat-select>
+      </mat-form-field>
+      <button mat-raised-button color="primary" routerLink="/petitions/create">
+        <mat-icon>add</mat-icon> Create Petition
+      </button>
+    </div>
+
+    <div class="list-card">
+      @if (petitions.length === 0) {
+        <div class="empty-state">
+          <mat-icon>article</mat-icon>
+          <p>No petitions found.</p>
+          <small>Try a different category or create the first one.</small>
+        </div>
+      } @else {
+        @for (p of petitions; track p.id) {
+          <div class="petition-row" [routerLink]="['/petitions', p.id]">
+            <div class="petition-main">
+              <div class="petition-badges">
+                <span class="badge {{ p.status.toLowerCase() }}">{{ p.status }}</span>
+                <span class="cat-badge">{{ p.category }}</span>
+              </div>
+              <h3>{{ p.title }}</h3>
+              <p>{{ p.description | slice:0:150 }}...</p>
+              <div class="meta">
+                <span><mat-icon>person</mat-icon>{{ p.createdBy }}</span>
+                <span><mat-icon>location_on</mat-icon>{{ p.location }}</span>
+                <span><mat-icon>calendar_today</mat-icon>{{ p.createdAt | date:'mediumDate' }}</span>
+              </div>
+            </div>
+            <div class="petition-stats">
+              <div class="sig-count">{{ p.signatures | number }}</div>
+              <div class="sig-label">of {{ p.goal | number }} signatures</div>
+              <div class="progress-bar"><div class="progress-fill" [style.width.%]="(p.signatures/p.goal)*100"></div></div>
+            </div>
+          </div>
+        }
+      }
+    </div>
+
+    <mat-paginator [length]="totalElements" [pageSize]="pageSize" [pageSizeOptions]="[5,10,20]" (page)="onPage($event)" showFirstLastButtons></mat-paginator>
+    </div>
+    

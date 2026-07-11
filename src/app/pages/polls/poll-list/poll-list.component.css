@@ -1,0 +1,5 @@
+.poll-card { border-radius: 12px !important; }
+    .poll-meta { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 13px; color: #666; margin-top: 8px; }
+    .poll-meta span { display: flex; align-items: center; gap: 4px; }
+    .poll-meta mat-icon { font-size: 14px; width: 14px; height: 14px; }
+    

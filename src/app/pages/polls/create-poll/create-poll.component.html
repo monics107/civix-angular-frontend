@@ -1,0 +1,32 @@
+<div class="page-container">
+    <div class="page-header"><h1>Create a Poll</h1><p>Gather community opinions on important issues</p></div>
+    <div class="form-container">
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline"><mat-label>Poll Title</mat-label><input matInput formControlName="title"></mat-form-field>
+        <mat-form-field appearance="outline"><mat-label>Description</mat-label><textarea matInput formControlName="description" rows="3"></textarea></mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>End Date</mat-label>
+          <input matInput [matDatepicker]="picker" formControlName="endDate">
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+        <div class="options-section">
+          <h3>Poll Options</h3>
+          @for (opt of options.controls; track $index) {
+            <div class="option-row">
+              <mat-form-field appearance="outline" style="flex:1">
+                <mat-label>Option {{ $index + 1 }}</mat-label>
+                <input matInput [formControl]="$any(opt)">
+              </mat-form-field>
+              <button mat-icon-button type="button" (click)="removeOption($index)" [disabled]="options.length <= 2"><mat-icon>remove_circle</mat-icon></button>
+            </div>
+          }
+          <button mat-stroked-button type="button" (click)="addOption()"><mat-icon>add</mat-icon> Add Option</button>
+        </div>
+        <div class="form-actions">
+          <button mat-stroked-button type="button" routerLink="/polls">Cancel</button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="loading || form.invalid">{{ loading ? 'Creating...' : 'Create Poll' }}</button>
+        </div>
+      </form>
+    </div>
+    </div>

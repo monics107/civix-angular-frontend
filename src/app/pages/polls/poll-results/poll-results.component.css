@@ -1,0 +1,5 @@
+.results-card { border-radius: 12px !important; max-width: 640px; margin-top: 16px; }
+    .result-row { margin-bottom: 20px; }
+    .result-label { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 14px; }
+    .result-row small { font-size: 12px; color: #888; margin-top: 4px; display: block; }
+    

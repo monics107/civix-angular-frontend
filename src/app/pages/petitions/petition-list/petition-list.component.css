@@ -1,0 +1,18 @@
+.petition-row { padding: 18px 20px; border-bottom: 1px solid #f0f0f0; cursor: pointer; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; transition: background 0.15s; }
+    .petition-row:hover { background: #f8f9ff; }
+    .petition-row:last-child { border-bottom: none; }
+    .petition-main { flex: 1; }
+    .petition-badges { display: flex; gap: 8px; margin-bottom: 6px; }
+    .cat-badge { background: #e8eaf6; color: #3f51b5; padding: 2px 10px; border-radius: 12px; font-size: 12px; }
+    .petition-main h3 { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+    .petition-main p { font-size: 13px; color: #888; margin-bottom: 8px; }
+    .meta { display: flex; gap: 14px; font-size: 12px; color: #666; flex-wrap: wrap; }
+    .meta span { display: flex; align-items: center; gap: 3px; }
+    .meta mat-icon { font-size: 13px; width: 13px; height: 13px; }
+    .petition-stats { text-align: center; min-width: 110px; }
+    .sig-count { font-size: 24px; font-weight: 700; color: #1565c0; }
+    .sig-label { font-size: 12px; color: #888; margin-bottom: 8px; }
+    .progress-bar { height: 6px; background: #eee; border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: #1565c0; border-radius: 3px; }
+    .filter-field { width: 200px; }
+    

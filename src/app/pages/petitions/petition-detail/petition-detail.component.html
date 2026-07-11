@@ -1,0 +1,50 @@
+<div class="page-container">
+    <div class="back-bar">
+      <button mat-button routerLink="/petitions"><mat-icon>arrow_back</mat-icon> Back to Petitions</button>
+    </div>
+    @if (petition) {
+      <div class="detail-layout">
+        <div class="main-col">
+          <mat-card class="detail-card">
+            <mat-card-header>
+              <div class="header-row">
+                <span class="badge {{ petition.status.toLowerCase() }}">{{ petition.status }}</span>
+                <span class="cat-badge">{{ petition.category }}</span>
+              </div>
+              <mat-card-title>{{ petition.title }}</mat-card-title>
+              <mat-card-subtitle>
+                <mat-icon>person</mat-icon> {{ petition.createdBy }} &bull;
+                <mat-icon>location_on</mat-icon> {{ petition.location }} &bull;
+                <mat-icon>calendar_today</mat-icon> {{ petition.createdAt | date:'mediumDate' }}
+              </mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content>
+              <mat-divider></mat-divider>
+              <p class="description">{{ petition.description }}</p>
+            </mat-card-content>
+          </mat-card>
+        </div>
+        <div class="side-col">
+          <mat-card class="sign-card">
+            <mat-card-content>
+              <h3>Petition Progress</h3>
+              <div class="sig-big">{{ petition.signatures | number }}</div>
+              <div class="sig-sub">signatures of {{ petition.goal | number }} goal</div>
+              <mat-progress-bar mode="determinate" [value]="progress" class="progress"></mat-progress-bar>
+              <div class="progress-pct">{{ progress | number:'1.0-0' }}% reached</div>
+              <button mat-raised-button color="primary" class="sign-btn" [disabled]="signing" (click)="sign()">
+                <mat-icon>how_to_vote</mat-icon>
+                {{ signing ? 'Signing...' : 'Sign this Petition' }}
+              </button>
+              <button mat-stroked-button routerLink="/petitions/{{ petition.id }}/edit" style="width:100%;margin-top:8px">
+                <mat-icon>edit</mat-icon> Edit
+              </button>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </div>
+    } @else {
+      <div class="empty-state"><mat-icon>article</mat-icon><p>Loading petition...</p></div>
+    }
+    </div>
+    

@@ -1,0 +1,16 @@
+.back-bar { margin-bottom: 16px; }
+    .detail-layout { display: flex; gap: 24px; align-items: flex-start; }
+    .main-col { flex: 1; }
+    .side-col { width: 280px; flex-shrink: 0; }
+    .detail-card, .sign-card { border-radius: 12px !important; box-shadow: 0 2px 8px rgba(0,0,0,0.08) !important; }
+    .header-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .cat-badge { background: #e8eaf6; color: #3f51b5; padding: 2px 10px; border-radius: 12px; font-size: 12px; }
+    .description { font-size: 15px; line-height: 1.8; color: #444; margin-top: 16px; }
+    mat-divider { margin: 12px 0 !important; }
+    .sig-big { font-size: 42px; font-weight: 700; color: #1565c0; text-align: center; margin: 12px 0 4px; }
+    .sig-sub { text-align: center; font-size: 13px; color: #888; margin-bottom: 12px; }
+    .progress { margin-bottom: 4px; border-radius: 4px; }
+    .progress-pct { text-align: center; font-size: 12px; color: #888; margin-bottom: 16px; }
+    .sign-btn { width: 100%; font-size: 15px; }
+    @media (max-width: 768px) { .detail-layout { flex-direction: column; } .side-col { width: 100%; } }
+    

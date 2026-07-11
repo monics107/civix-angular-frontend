@@ -1,0 +1,23 @@
+<div class="page-container">
+    <button mat-button routerLink="/polls"><mat-icon>arrow_back</mat-icon> Back to Polls</button>
+    @if (poll) {
+      <mat-card class="results-card">
+        <mat-card-header>
+          <mat-card-title>{{ poll.title }} - Results</mat-card-title>
+          <mat-card-subtitle>{{ poll.totalVotes }} total votes</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          @for (opt of poll.options; track opt.id) {
+            <div class="result-row">
+              <div class="result-label">
+                <span>{{ opt.text }}</span>
+                <strong>{{ pct(opt) }}%</strong>
+              </div>
+              <mat-progress-bar mode="determinate" [value]="pct(opt)"></mat-progress-bar>
+              <small>{{ opt.votes }} votes</small>
+            </div>
+          }
+        </mat-card-content>
+      </mat-card>
+    }
+    </div>

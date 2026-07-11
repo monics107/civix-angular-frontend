@@ -1,0 +1,27 @@
+<div class="page-container">
+    <button mat-button routerLink="/polls"><mat-icon>arrow_back</mat-icon> Back to Polls</button>
+    @if (poll) {
+      <mat-card class="vote-card">
+        <mat-card-header>
+          <mat-card-title>{{ poll.title }}</mat-card-title>
+          <mat-card-subtitle>{{ poll.description }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <p class="vote-instruction">Select your answer:</p>
+          <mat-radio-group [(ngModel)]="selectedOption" class="options-group">
+            @for (opt of poll.options; track opt.id) {
+              <mat-radio-button [value]="opt.id" class="option-btn">{{ opt.text }}</mat-radio-button>
+            }
+          </mat-radio-group>
+        </mat-card-content>
+        <mat-card-actions>
+          <button mat-raised-button color="primary" [disabled]="selectedOption === null || submitting" (click)="vote()">
+            <mat-icon>how_to_vote</mat-icon> {{ submitting ? 'Submitting...' : 'Submit Vote' }}
+          </button>
+          <button mat-stroked-button [routerLink]="['/polls', poll.id, 'results']">View Results</button>
+        </mat-card-actions>
+      </mat-card>
+    } @else {
+      <div class="empty-state"><mat-icon>poll</mat-icon><p>Loading poll...</p></div>
+    }
+    </div>

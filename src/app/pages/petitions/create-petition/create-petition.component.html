@@ -1,0 +1,48 @@
+<div class="page-container">
+    <div class="page-header">
+      <h1><mat-icon>add_circle</mat-icon> Create a New Petition</h1>
+      <p>Complete the form below to publish a petition in your community.</p>
+    </div>
+    <div class="form-container">
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline">
+          <mat-label>Petition Title</mat-label>
+          <input matInput formControlName="title" placeholder="A clear, concise title...">
+          @if (form.get('title')?.hasError('minlength') && form.get('title')?.touched) {
+            <mat-error>Title must be at least 10 characters</mat-error>
+          }
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Description</mat-label>
+          <textarea matInput formControlName="description" rows="6" placeholder="Explain the issue and why it matters..."></textarea>
+          @if (form.get('description')?.hasError('minlength') && form.get('description')?.touched) {
+            <mat-error>Description must be at least 50 characters</mat-error>
+          }
+        </mat-form-field>
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Category</mat-label>
+            <mat-select formControlName="category">
+              @for (cat of categories; track cat) { <mat-option [value]="cat">{{ cat }}</mat-option> }
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Location</mat-label>
+            <input matInput formControlName="location" placeholder="City, State">
+          </mat-form-field>
+        </div>
+        <mat-form-field appearance="outline">
+          <mat-label>Signature Goal</mat-label>
+          <input matInput type="number" formControlName="goal" min="10">
+          <mat-hint>Minimum 10 signatures required</mat-hint>
+        </mat-form-field>
+        <div class="form-actions">
+          <button mat-stroked-button type="button" routerLink="/petitions">Cancel</button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="loading || form.invalid">
+            <mat-icon>publish</mat-icon> {{ loading ? 'Publishing...' : 'Publish Petition' }}
+          </button>
+        </div>
+      </form>
+    </div>
+    </div>
+    
